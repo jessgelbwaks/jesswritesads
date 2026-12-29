@@ -48,8 +48,8 @@ a:hover, #copy:hover { color:#ba2a10; text-decoration:underline }
 .frame { width:min(88%, 78rem); margin-inline:auto }
 header { border-bottom:2px solid var(--ink) }
 nav, footer .frame { display:grid; grid-template-columns:1fr auto 1fr; align-items:center }
-nav { min-height:clamp(4.5rem,9vh,6.25rem); padding-block:.75rem }
-.wordmark { font:900 clamp(1.7rem,2.4vw,2.125rem)/1.1 var(--display); letter-spacing:-.05em; white-space:nowrap }
+nav { grid-template-columns:1fr auto; min-height:clamp(4.5rem,9vh,6.25rem); padding-block:.75rem }
+.wordmark { grid-column:1; font:900 clamp(1.7rem,2.4vw,2.125rem)/1.1 var(--display); letter-spacing:-.05em; white-space:nowrap }
 .wordmark span { color:var(--red) }
 nav a { display:flex; align-items:center; gap:.63rem; font-size:.95rem; font-weight:700; line-height:1.3; min-height:44px; width:fit-content }
 .tt, footer a { justify-self:end }
@@ -120,10 +120,10 @@ footer svg { color:var(--red) }
   .strip { min-height:1.94rem }
   .track { font-size:.75rem; letter-spacing:.1em }
   .track span::after { margin-inline:1rem }
-  nav { min-height:4rem; padding-block:.5rem; grid-template-columns:1fr auto auto; gap:1rem }
+  nav { min-height:4rem; padding-block:.5rem; gap:1rem }
   nav a { font-size:.87rem }
   .wordmark { grid-column:1; grid-row:1; font-size:clamp(1.26rem,5.8vw,1.7rem) }
-  .folio svg,.tt span { display:none }
+  .tt span { display:none }
   .tt { min-width:2rem; justify-content:center }
   main.frame { width:88% }
   main { padding-block:2.5rem 3.1rem; gap:2.7rem }
@@ -171,12 +171,7 @@ footer svg { color:var(--red) }
     </div>
   </div>
   <header>
-    <nav class="frame" aria-label="Jess’s work">
-      <a class="folio" href="https://www.jessgelbs.com/" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
-          <path d="M2 19V4h7l2.7 3H22v12z"/><path d="M2 10h20"/>
-        </svg>Portfolio
-      </a>
+    <nav class="frame" aria-label="Main">
       <div class="wordmark">Jess Writes Ads<span>.</span></div>
       <a class="tt" href="https://www.tiktok.com/@jesswritesads" target="_blank" rel="noopener noreferrer" aria-label="Jess Writes Ads on TikTok">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 1h3.6c.2 3.4 2.5 5.5 5.7 5.7v3.8a10 10 0 0 1-5.7-1.8v7.2a7.1 7.1 0 1 1-7.1-7.1c.4 0 .7 0 1.2.1v3.9a3.3 3.3 0 1 0 2.3 3.1V1Z"/></svg>
@@ -222,7 +217,7 @@ footer svg { color:var(--red) }
         <label for="email">Your email</label>
         <input id="email" name="email" type="email" required maxlength="150" autocomplete="email" placeholder="you@company.com">
         <label for="message">Your message</label>
-        <textarea id="message" name="message" rows="3" required maxlength="1200" placeholder="Tell me what you’re working on."></textarea>
+        <textarea id="message" name="message" rows="3" required maxlength="1200" placeholder="Tell me what you’re working on and where you need my help."></textarea>
         <button class="primary" type="submit">
           <svg width="22" height="19" viewBox="0 0 22 19" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M1 2h20v15H1zM1 2l10 8 10-8"/></svg>
           <span>Open email draft</span>
