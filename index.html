@@ -69,6 +69,11 @@ img { display:block; width:100%; height:auto }
 .play { position:absolute; right:6%; bottom:5%; width:3.5rem; height:3.5rem; border-radius:50%; display:grid; place-items:center; background:var(--red); color:var(--note); border:2px solid var(--ink); box-shadow:3px 3px 0 var(--ink); transition:transform .15s }
 .play svg { width:55%; height:55% }
 #watch:hover .play { transform:scale(1.1) }
+.trap { display:none }
+#thanks { outline:none; font-size:1.15rem }
+.sign { font:700 3rem/1 var(--script); color:#ce3115; margin-top:1.5rem; transform:rotate(-3deg); width:fit-content }
+.primary:disabled { opacity:.6; cursor:wait }
+.sent h2 { padding-right:36%; overflow-wrap:anywhere }
 dialog { border:2px solid var(--ink); padding:0; background:#000; width:min(92vw, calc((100vh - 8.5rem) * .5625), 26rem); aspect-ratio:9/16; overflow:visible; box-shadow:7px 7px 0 var(--red) }
 dialog::backdrop { background:hsl(22 35% 13% / .82) }
 #screen, #screen iframe { display:block; width:100%; height:100%; border:0 }
@@ -220,14 +225,19 @@ footer svg { color:var(--red) }
         <textarea id="message" name="message" rows="3" required maxlength="1200" placeholder="Tell me what you’re working on and where you need my help."></textarea>
         <button class="primary" type="submit">
           <svg width="22" height="19" viewBox="0 0 22 19" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M1 2h20v15H1zM1 2l10 8 10-8"/></svg>
-          <span>Open email draft</span>
+          <span>Send it to Jess</span>
         </button>
+        <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div id="followup" role="status" hidden>
-          <p>Press Send in your email app. If it didn’t open, copy your note and email <a href="mailto:jessgelbwaks@gmail.com">jessgelbwaks@gmail.com</a>.</p>
+          <p>That didn’t send. Your note is still here: try again, or copy it and email <a href="mailto:jessgelbwaks@gmail.com">jessgelbwaks@gmail.com</a>.</p>
           <button type="button" id="copy">Copy my note</button>
           <textarea aria-label="Your complete note to copy" id="manual" readonly hidden rows="6"></textarea>
         </div>
       </form>
+      <div id="thanks" tabindex="-1" hidden>
+        <p>Got your note. I’ll write back. It’s kind of my thing.</p>
+        <p class="sign">Jess</p>
+      </div>
     </section>
   </main>
   <dialog id="player" aria-label="TikTok video">
@@ -282,7 +292,8 @@ footer svg { color:var(--red) }
     manual.hidden = true;
     copy.textContent = "Copy my note";
   });
-  form.addEventListener("submit", (event) => {
+  const button = form.querySelector(".primary");
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const fields = read();
     if (!fields.message) {
@@ -290,11 +301,34 @@ footer svg { color:var(--red) }
       note.reportValidity();
       return;
     }
-    const subject = "Project inquiry from " + fields.name;
-    details.hidden = false;
-    const address = form.getAttribute("action");
-    window.location.href = address + "?subject=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(body(fields));
+    button.disabled = true;
+    details.hidden = true;
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: "WEB3FORMS_ACCESS_KEY", // Public by design, not a secret.
+          subject: "Project inquiry from " + fields.name,
+          from_name: "jesswritesads.com",
+          replyto: fields.email,
+          ...fields,
+          botcheck: form.elements.botcheck.checked
+        })
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error("Not sent");
+      const thanks = document.querySelector("#thanks");
+      document.querySelector("#letter-title").textContent = "Dear " + fields.name.split(" ")[0] + ",";
+      form.closest(".letter").classList.add("sent");
+      form.hidden = true;
+      thanks.hidden = false;
+      thanks.focus();
+    } catch {
+      details.hidden = false;
+    } finally {
+      button.disabled = false;
+    }
   });
   copy.addEventListener("click", async () => {
     try {
