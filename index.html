@@ -157,7 +157,68 @@ footer svg { color:var(--red) }
   .letter { padding-inline:1rem }
   .primary { letter-spacing:.035em; gap:.55rem }
 }
+.hire { min-height:44px }
+.links { display:flex; gap:2.2rem; align-items:center }
+#offers { border-top:2px solid var(--ink); padding-block:clamp(3.2rem,8vh,6rem) clamp(3.5rem,9vh,6.5rem); scroll-margin-top:0 }
+#offers h2 { font:900 clamp(2.9rem,6vw,5.2rem)/1.02 var(--display); letter-spacing:-.06em }
+#offers h2 span { color:var(--red) }
+.lede { max-width:58ch; margin-top:1.2rem; font-size:clamp(1.05rem,1.45vw,1.25rem); letter-spacing:-.018em }
+.offers { list-style:none; margin:clamp(2.2rem,5vh,3.6rem) 0 0; padding:0 }
+.offers li { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr) minmax(0,1fr); gap:1rem 5%; padding-block:2.5rem; border-top:2px solid var(--ink) }
+.offers li:last-child { border-bottom:2px solid var(--ink) }
+.offers h3 { margin:0; font-size:1.05rem; line-height:1.4 }
+.price { font:900 clamp(2.9rem,4.6vw,4.1rem)/1.1 var(--display); letter-spacing:-.055em; color:var(--red); margin-top:.3rem }
+.hook { font:italic 700 clamp(1.65rem,2.3vw,2.05rem)/1.2 var(--display); letter-spacing:-.035em; margin-bottom:.9rem; text-wrap:balance }
+.terms p + p { margin-top:.75rem }
+.terms a { text-decoration-color:var(--red); text-decoration-thickness:2px; font-weight:700 }
+.pick { display:flex; align-items:center; justify-content:center; text-align:center; min-height:3.25rem; margin-top:1.4rem; padding:.7rem 1rem; font-weight:700; text-decoration:none; background:var(--ink); color:var(--note); border:2px solid var(--ink); transition:background-color .15s, color .15s }
+.pick:hover { background:var(--paper); color:var(--ink); text-decoration:none }
+@media (max-width:900px) {
+  .offers li { grid-template-columns:100%; gap:1.15rem; padding-block:2.1rem }
+  .price { margin-top:.1rem }
+}
+@media (max-width:650px) { .links { gap:1rem } }
+@media (max-width:360px) { .go { font-size:.84rem; gap:.4rem } }
+main { display:block; padding:0 }
+.hello { display:grid; grid-template-columns:minmax(0,19rem) minmax(0,1fr); grid-template-areas:"f ." "f h" "f a" "f g" "f ."; grid-template-rows:1fr auto auto auto 1fr; column-gap:clamp(3rem,6.5vw,6rem); padding-block:clamp(3rem,8vh,5.5rem) }
+.hello h1 { grid-area:h; align-self:end; font-size:clamp(3.3rem,9vw,8.4rem) }
+.hello figure { grid-area:f; align-self:center; justify-self:center; width:100%; max-width:19rem; margin:0 }
+.about { grid-area:a; margin-top:clamp(2.4rem,5vh,3.4rem) }
+.about p { max-width:38ch; font-size:clamp(1.05rem,1.45vw,1.25rem); letter-spacing:-.018em; line-height:1.63 }
+.about a { font-weight:700; text-decoration-color:var(--red); text-decoration-thickness:2px; white-space:nowrap }
+.go { grid-area:g; align-self:start; justify-self:start; gap:.8rem; padding-inline:1.6rem; margin-top:1.8rem }
+.unseen { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+#offers { padding-block:clamp(.6rem,2vh,1.4rem) }
+.offers { margin-top:0 }
+.offers li:first-child { border-top:0 }
+.offers li:last-child { border-bottom:0 }
+.closer { background:var(--ink); padding-block:clamp(3.2rem,9vh,6.5rem) }
+.closer .frame { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:7%; align-items:center }
+.turn { color:var(--paper); font:900 clamp(2.7rem,5.6vw,5rem)/1.04 var(--display); letter-spacing:-.055em; text-wrap:balance }
+.closer .letter { border-color:var(--note); box-shadow:7px 7px 0 var(--red) }
+.closer + dialog + footer { border-top:0 }
+select { font:inherit; color:inherit; appearance:none; display:block; width:100%; border:0; border-bottom:1.5px solid var(--rule); border-radius:0; padding:.4rem 2rem .72rem 0; margin:0 0 1.47rem; line-height:1.5; cursor:pointer; text-overflow:ellipsis; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M1 1l7 7 7-7' fill='none' stroke='%23e5391a' stroke-width='2.4'/%3E%3C/svg%3E") no-repeat right .2rem top 1rem/1rem }
+select:invalid { color:#786f64 }
+select option { color:var(--ink) }
+select:focus { border-color:var(--red); box-shadow:0 1px var(--red); outline:none }
+@media (max-width:900px) {
+  .closer .frame { grid-template-columns:100%; gap:2.4rem }
+}
+@media (min-width:651px) and (max-width:900px) {
+  .frame { width:90% }
+  .hello { grid-template-columns:minmax(0,16rem) minmax(0,1fr) }
+  .hello h1 { font-size:9.4vw }
+}
+@media (max-width:650px) {
+  .hello { grid-template-columns:42% minmax(0,1fr); grid-template-areas:"h h" "f a" "g g"; grid-template-rows:auto; column-gap:6.5%; padding-block:2.2rem 2.6rem }
+  .hello h1 { font-size:14vw }
+  .hello figure, .about { margin-top:2.4rem }
+  .about { align-self:center }
+  .about p { line-height:1.5; letter-spacing:-.03em }
+  .go { justify-self:stretch; margin-top:2rem; padding-inline:.5rem }
+}
 @media (prefers-reduced-motion:no-preference) {
+  html { scroll-behavior:smooth }
   .track { animation:scroll 65s linear infinite }
   .strip:hover .track { animation-play-state:paused }
   @keyframes scroll { from { transform:translateX(12.5%) } to { transform:translateX(-12.5%) } }
@@ -178,27 +239,57 @@ footer svg { color:var(--red) }
   <header>
     <nav class="frame" aria-label="Main">
       <div class="wordmark">Jess Writes Ads<span>.</span></div>
+      <div class="links">
+      <a class="hire" href="#offers">Hire me</a>
       <a class="tt" href="https://www.tiktok.com/@jesswritesads" target="_blank" rel="noopener noreferrer" aria-label="Jess Writes Ads on TikTok">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 1h3.6c.2 3.4 2.5 5.5 5.7 5.7v3.8a10 10 0 0 1-5.7-1.8v7.2a7.1 7.1 0 1 1-7.1-7.1c.4 0 .7 0 1.2.1v3.9a3.3 3.3 0 1 0 2.3 3.1V1Z"/></svg>
         <span>@jesswritesads</span>
       </a>
+      </div>
     </nav>
   </header>
-  <main class="frame">
-    <section class="hello" aria-labelledby="intro">
+  <main>
+    <section class="hello frame" aria-labelledby="intro">
       <h1 id="intro">I’m Jess.<br><span>I write <span class="swash">ads.<svg viewBox="0 0 200 25" preserveAspectRatio="none" aria-hidden="true"><path d="M2 17Q73 -2 194 3Q203 4 197 8C115 7 69 13 12 21Q-1 23 2 17ZM54 22Q133 10 177 14Q184 16 176 17Q117 19 58 25Z"/></svg></span></span></h1>
-      <div class="bio">
-        <figure>
+      <figure>
           <a id="watch" href="https://www.tiktok.com/@jesswritesads/video/7714126973487942942" target="_blank" rel="noopener noreferrer" aria-label="Play Jess’s TikTok: fixing the ad copy in Alix Earle’s ads">
             <img src="tiktok-cover.jpg" alt="" width="620" height="905" fetchpriority="high">
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
           </a>
         </figure>
-        <div class="copy">
-          <p>You may know me from my ad breakdowns on <a href="https://www.tiktok.com/@jesswritesads" target="_blank" rel="noopener noreferrer">TikTok</a>. Want to work with me? <a href="#contact">Drop me a line.</a></p>
-        </div>
-      </div>
+      <div class="about"><p>You may know me from my ad breakdowns on <a href="https://www.tiktok.com/@jesswritesads" target="_blank" rel="noopener noreferrer">TikTok</a>. Want to work with me?</p></div>
+      <a class="pick go" href="#offers">What I do and what it costs <span aria-hidden="true">↓</span></a>
     </section>
+  <section id="offers" aria-labelledby="offers-title">
+    <div class="frame">
+      <h2 id="offers-title" class="unseen">What I do and what it costs</h2>
+      <ul class="offers">
+        <li>
+          <div><h3>Ad breakdown</h3><p class="price">$250</p></div>
+          <div><p class="hook">“Do mine next.”<br>Gladly.</p><p>The TikTok treatment, minus the audience. I sweep your Meta ad library and talk through it live: my initial reactions, plus some light copy suggestions.</p></div>
+          <div class="terms"><p><strong>You get:</strong> a video recording of the whole thing.</p><p><strong>You don’t get:</strong> a full rewrite or polished copy. This is your jumping-off point.</p><a class="pick" href="#contact" data-offer="Ad breakdown">Break down my ads</a></div>
+        </li>
+        <li>
+          <div><h3>Consulting call</h3><p class="price">$500</p></div>
+          <div><p class="hook">Bring the ad you keep arguing about.</p><p>Or your brand copy. Or your creative strategy. Ask me anything and get my thoughts on your copy and creative live.</p></div>
+          <div class="terms"><p><strong>You get:</strong> one hour on a call with me.</p><a class="pick" href="#contact" data-offer="Consulting call">Ask for an hour</a></div>
+        </li>
+        <li>
+          <div><h3>Copy audit</h3><p class="price">$1,000</p></div>
+          <div><p class="hook">Less “hmm.” More “try this instead.”</p><p>The in-depth version of the breakdown. I review the copy in your ads or on your website, then give you my thoughts along with copy suggestions and improvements.</p></div>
+          <div class="terms"><p><strong>You get:</strong> a doc with all my notes, plus a video where I walk you through it.</p><p><strong>It covers:</strong> up to 10 ads or up to 3 website pages.</p><p><strong>Got more than that?</strong> <a href="#contact" data-offer="Copy audit" data-note="I have more than 10 ads or 3 pages. Here’s what I need: ">Tell me what you need.</a></p><a class="pick" href="#contact" data-offer="Copy audit">Audit my copy</a></div>
+        </li>
+        <li>
+          <div><h3>Custom scope</h3><p class="price">Let’s talk</p></div>
+          <div><p class="hook">For when you need me to write the thing.</p><p>Monthly copy support? An ad set? A website rewrite? We’ll chat about what you need and I’ll put together a custom rate for you.</p></div>
+          <div class="terms"><p><strong>It starts with:</strong> a note from you. I’ll write back and we’ll set up a call.</p><a class="pick" href="#contact" data-offer="Custom scope">Tell me about the thing</a></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <section class="closer">
+    <div class="frame">
+      <p class="turn">You’ve read my copy.<br>Let’s see yours.</p>
     <section id="contact" class="letter" aria-labelledby="letter-title">
       <div class="postmark" aria-hidden="true">
         <svg viewBox="0 0 198 120">
@@ -221,8 +312,17 @@ footer svg { color:var(--red) }
         <input id="name" name="name" type="text" required maxlength="80" autocomplete="name" pattern=".*\S.*" title="Please enter your name." placeholder="First and last name">
         <label for="email">Your email</label>
         <input id="email" name="email" type="email" required maxlength="150" autocomplete="email" placeholder="you@company.com">
+        <label for="offer">I’m writing about</label>
+        <select id="offer" name="offer" required>
+          <option value="" disabled selected>Pick one</option>
+          <option value="Ad breakdown">Ad breakdown, $250</option>
+          <option value="Consulting call">Consulting call, $500</option>
+          <option value="Copy audit">Copy audit, $1,000</option>
+          <option value="Custom scope">Custom scope</option>
+          <option value="Not sure yet">Not sure yet, help me pick</option>
+        </select>
         <label for="message">Your message</label>
-        <textarea id="message" name="message" rows="3" required maxlength="1200" placeholder="Tell me what you’re working on and where you need my help."></textarea>
+        <textarea id="message" name="message" rows="4" required maxlength="1200" placeholder="Tell me what you’re working on and where you need my help."></textarea>
         <button class="primary" type="submit">
           <svg width="22" height="19" viewBox="0 0 22 19" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M1 2h20v15H1zM1 2l10 8 10-8"/></svg>
           <span>Send it to Jess</span>
@@ -239,6 +339,8 @@ footer svg { color:var(--red) }
         <p class="sign">Jess</p>
       </div>
     </section>
+    </div>
+  </section>
   </main>
   <dialog id="player" aria-label="TikTok video">
     <button type="button" id="close" aria-label="Close video">×</button>
@@ -281,10 +383,11 @@ footer svg { color:var(--red) }
   const read = () => ({
     name: form.elements.name.value.trim().replace(/[\r\n]/g, " "),
     email: form.elements.email.value.trim(),
+    offer: form.elements.offer.value,
     message: note.value.trim().replace(/\r\n?|\n/g, "\r\n")
   });
-  const body = ({ name, email, message }) =>
-    ["Dear Jess,", "", message, "", name, email].join("\r\n");
+  const body = ({ name, email, offer, message }) =>
+    ["Dear Jess,", "", "I’m writing about: " + offer, "", message, "", name, email].join("\r\n");
 
   form.addEventListener("input", () => {
     note.setCustomValidity("");
@@ -309,7 +412,7 @@ footer svg { color:var(--red) }
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: "5f896f11-ea12-40c6-a807-1890ed008a88", // Public by design, not a secret.
-          subject: "Project inquiry from " + fields.name,
+          subject: fields.offer + " inquiry from " + fields.name,
           from_name: "jesswritesads.com",
           replyto: fields.email,
           ...fields,
@@ -330,6 +433,28 @@ footer svg { color:var(--red) }
       button.disabled = false;
     }
   });
+  // Offer buttons start the note, but never overwrite something the visitor typed.
+  const starters = {
+    "Ad breakdown": "My brand is: ",
+    "Consulting call": "I want to talk about: ",
+    "Copy audit": "Please look at these ads or pages: ",
+    "Custom scope": "Here’s what I need: ",
+    "Not sure yet": "Here’s what I’m stuck on: "
+  };
+  let started = "";
+  const start = (text) => {
+    if (note.value.trim() && note.value !== started) return;
+    note.value = started = text;
+    note.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+  const offer = form.elements.offer;
+  offer.addEventListener("change", () => start(starters[offer.value]));
+  document.querySelectorAll("[data-offer]").forEach((link) => link.addEventListener("click", () => {
+    if (form.hidden) return;
+    offer.value = link.dataset.offer;
+    start(link.dataset.note || starters[offer.value]);
+    form.elements.name.focus({ preventScroll: true });
+  }));
   copy.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(body(read()));
