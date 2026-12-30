@@ -74,8 +74,9 @@ figure::before { position:absolute; content:""; top:-6.25%; left:27%; width:47%;
 img { display:block; width:100%; height:auto }
 .bio p { max-width:34ch; font-size:clamp(1.05rem,1.45vw,1.25rem); letter-spacing:-.018em; line-height:1.63 }
 .bio a { font-weight:700; text-decoration-color:var(--red); text-decoration-thickness:2px; white-space:nowrap }
-#watch { display:block; position:relative }
-.play { position:absolute; right:6%; bottom:5%; width:3.5rem; height:3.5rem; border-radius:50%; display:grid; place-items:center; background:var(--red); color:var(--note); border:2px solid var(--ink); box-shadow:3px 3px 0 var(--ink); transition:transform .15s }
+#watch { display:block; color:inherit; text-decoration:none }
+.shot { display:block; position:relative }
+.play { position:absolute; left:50%; top:84%; width:5.25rem; height:5.25rem; margin:-2.625rem 0 0 -2.625rem; border-radius:50%; display:grid; place-items:center; background:var(--red); color:var(--note); border:2px solid var(--ink); box-shadow:3px 3px 0 var(--ink); transition:transform .15s }
 .play svg { width:55%; height:55% }
 #watch:hover .play { transform:scale(1.1) }
 .trap { display:none }
@@ -154,7 +155,7 @@ footer svg { color:var(--red) }
 }
 @media (max-width:460px) {
   figure { box-shadow:3px 3px 0 var(--ink) }
-  .play { width:2.9rem; height:2.9rem }
+  .play { width:3rem; height:3rem; margin:-1.5rem 0 0 -1.5rem }
   .bio p { max-width:none; line-height:1.52; letter-spacing:-.025em }
   .letter { padding:1.45rem 1.3rem }
   .letter h2 { font-size:9vw }
@@ -195,6 +196,13 @@ main { display:block; padding:0 }
 .about { grid-area:a; margin-top:clamp(2.4rem,5vh,3.4rem) }
 .about p { max-width:38ch; font-size:clamp(1.05rem,1.45vw,1.25rem); letter-spacing:-.018em; line-height:1.63 }
 .about a { font-weight:700; text-decoration-color:var(--red); text-decoration-thickness:2px; white-space:nowrap }
+.about { position:relative; --reach:calc(var(--w) * .24 - 4.3rem) }
+.phrase { white-space:nowrap }
+.here { display:block; position:relative; z-index:2; width:fit-content; margin:.7rem 0 .9rem 2.3rem; font:700 2.05rem/1 var(--script); color:#ce3115; white-space:nowrap; transform:rotate(-3deg); transform-origin:0 50%; cursor:pointer }
+.here svg { position:absolute; right:calc(100% + .45rem); top:-.5rem; width:calc(var(--reach) + 1.1rem); height:auto; overflow:visible; fill:none; stroke-linecap:round; stroke-linejoin:round }
+.here .halo { stroke:var(--paper); stroke-width:9.5 }
+.here .line { stroke:currentColor; stroke-width:3.7 }
+.here .hook { display:none }
 .go { grid-area:g; align-self:start; justify-self:start; gap:.8rem; padding-inline:1.6rem; margin-top:1.8rem }
 .unseen { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
 #offers { padding-block:clamp(.6rem,2vh,1.4rem) }
@@ -217,33 +225,35 @@ select:focus { border-color:var(--red); box-shadow:0 1px var(--red); outline:non
   .frame { width:90% }
   .hello { grid-template-columns:minmax(0,16rem) minmax(0,1fr) }
   .hello h1 { font-size:9.4vw }
+  .about { --reach:calc(8rem + clamp(3rem,6.5vw,6rem) - 4.3rem) }
 }
 @media (min-width:901px) {
   .hello { --w:min(88vw,78rem); grid-template-columns:31% minmax(0,1fr); column-gap:8.5%; padding-block:clamp(2.6rem,6vh,4.5rem) }
   .hello figure { max-width:none }
-  .hello figure img { aspect-ratio:62/80; object-fit:cover; object-position:top }
   .hello h1 { font-size:calc(var(--w) * .1385) }
 }
-@media (min-width:901px) and (max-width:1100px) { .hello { --w:91vw } }
-@media (min-width:1200px) {
-  .hello { grid-template-columns:31% minmax(0,1fr) auto; grid-template-areas:"f . ." "f h h" "f a g" "f . ."; grid-template-rows:1fr auto auto 1fr; column-gap:0 }
-  .hello h1, .about { margin-left:calc(var(--w) * .085) }
-  .hello h1 { margin-left:calc(var(--w) * .081) }
-  .about { margin-top:3.6rem }
-  .go { align-self:end; margin:0 0 .4rem 2rem }
+@media (min-width:1101px) {
+  .here .loop { transform:rotate(15deg); transform-origin:98% 0 }
 }
+@media (min-width:901px) and (max-width:1100px) { .hello { --w:91vw } }
 @media (max-width:650px) {
   .hello { grid-template-columns:42% minmax(0,1fr); grid-template-areas:"h h" "f a" "g g"; grid-template-rows:auto; column-gap:6.5%; padding-block:2.2rem 2.6rem }
   .hello h1 { font-size:14vw }
   .hello figure, .about { margin-top:2.4rem }
   .about { align-self:center }
   .about p { line-height:1.5; letter-spacing:-.03em }
-  .go { justify-self:stretch; margin-top:2rem; padding-inline:.5rem }
+  .phrase { white-space:normal }
+  .here { margin:1.35rem 0 0 1.1rem; font-size:1.6rem }
+  .here .loop { display:none }
+  .here .hook { display:block; width:calc(26vw - 2.9rem); top:.5rem; right:calc(100% + .3rem); transform:rotate(38deg); transform-origin:95% 10% }
+  .go { justify-self:stretch; margin-top:1.7rem; padding-inline:.5rem }
 }
 @media (prefers-reduced-motion:no-preference) {
   html { scroll-behavior:smooth }
   .track { animation:scroll 65s linear infinite }
   .strip:hover .track { animation-play-state:paused }
+  .play::after { content:""; position:absolute; inset:-2px; border-radius:50%; border:3px solid var(--red); animation:ping 2.4s ease-out infinite }
+  @keyframes ping { from { transform:scale(1); opacity:.9 } 70%, to { transform:scale(1.55); opacity:0 } }
   @keyframes scroll { from { transform:translateX(12.5%) } to { transform:translateX(-12.5%) } }
 }
 
@@ -276,12 +286,12 @@ select:focus { border-color:var(--red); box-shadow:0 1px var(--red); outline:non
       <h1 id="intro">I’m Jess.<br><span>I write <span class="swash">ads.<svg viewBox="0 0 200 25" preserveAspectRatio="none" aria-hidden="true"><path d="M2 17Q73 -2 194 3Q203 4 197 8C115 7 69 13 12 21Q-1 23 2 17ZM54 22Q133 10 177 14Q184 16 176 17Q117 19 58 25Z"/></svg></span></span></h1>
       <figure>
           <a id="watch" href="https://www.tiktok.com/@jesswritesads/video/7714126973487942942" target="_blank" rel="noopener noreferrer" aria-label="Play Jess’s TikTok: fixing the ad copy in Alix Earle’s ads">
-            <img src="tiktok-cover.jpg" alt="" width="620" height="905" fetchpriority="high">
-            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+            <span class="shot"><img src="video-cover.jpg" alt="" width="840" height="1097" fetchpriority="high">
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></span>
           </a>
         </figure>
-      <div class="about"><p>You may know me from my ad breakdowns on <a href="https://www.tiktok.com/@jesswritesads" target="_blank" rel="noopener noreferrer">TikTok</a>. Want to work with me?</p></div>
-      <a class="pick go" href="#offers">What I do and what it costs <span aria-hidden="true">↓</span></a>
+      <div class="about"><p>You may know me from my <span class="phrase">ad breakdowns on <a href="https://www.tiktok.com/@jesswritesads" target="_blank" rel="noopener noreferrer">TikTok</a>.</span></p><span class="here" aria-hidden="true">like this one!<svg class="loop" viewBox="0 0 200 70"><path class="halo" d="M192 10C158 42 78 54 12 33M31 26L12 33L25 49"/><path class="line" d="M192 10C158 42 78 54 12 33M31 26L12 33L25 49"/></svg><svg class="hook" viewBox="0 0 80 60"><path class="halo" d="M76 8C56 2 26 12 12 44M28 36L12 44L9 26"/><path class="line" d="M76 8C56 2 26 12 12 44M28 36L12 44L9 26"/></svg></span></div>
+      <a class="pick go" href="#offers">Want to work with me? <span aria-hidden="true">↓</span></a>
     </section>
   <section id="offers" aria-labelledby="offers-title">
     <div class="frame">
@@ -394,6 +404,7 @@ select:focus { border-color:var(--red); box-shadow:0 1px var(--red); outline:non
     screen.replaceChildren(frame);
     player.showModal();
   });
+  document.querySelector(".here").addEventListener("click", () => watch.click());
   player.addEventListener("close", () => screen.replaceChildren());
   player.addEventListener("click", (event) => { if (event.target === player) player.close(); });
   document.querySelector("#close").addEventListener("click", () => player.close());
